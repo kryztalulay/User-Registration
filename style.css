@@ -1,0 +1,143 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:      #fdf6ee;
+  --white:   #ffffff;
+  --ink:     #2d2013;
+  --soft:    #7a6a55;
+  --muted:   #b0a090;
+  --border:  #e8ddd0;
+  --accent:  #e07b39;
+  --danger:  #dc2626;
+}
+
+body {
+  font-family: 'Nunito', sans-serif;
+  background: var(--bg);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 16px;
+}
+
+.card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  width: 100%;
+  max-width: 520px;
+  overflow: hidden;
+}
+
+.card-top {
+  background: var(--accent);
+  padding: 24px 32px;
+}
+
+.card-top h2 {
+  font-size: 20px;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 2px;
+}
+
+.card-top p {
+  font-size: 13px;
+  color: rgba(255,255,255,0.75);
+}
+
+.card-body { padding: 28px 32px 32px; }
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.field { margin-bottom: 14px; }
+
+.field label {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--soft);
+  margin-bottom: 5px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.field input,
+.field select {
+  width: 100%;
+  font-family: 'Nunito', sans-serif;
+  font-size: 13px;
+  color: var(--ink);
+  background: var(--bg);
+  border: 1.5px solid var(--border);
+  padding: 9px 12px;
+  outline: none;
+  transition: border-color 0.15s;
+  border-radius: 4px;
+}
+
+.field input:focus,
+.field select:focus { border-color: var(--accent); background: #fff; }
+
+.field input.error { border-color: var(--danger); }
+.field select.error { border-color: var(--danger); }
+
+.err-msg {
+  font-size: 11px;
+  color: var(--danger);
+  margin-top: 4px;
+  display: none;
+}
+.err-msg.show { display: block; }
+
+.divider {
+  height: 1px;
+  background: var(--border);
+  margin: 18px 0;
+}
+
+.btn-submit {
+  width: 100%;
+  padding: 12px;
+  background: var(--accent);
+  color: #fff;
+  font-family: 'Nunito', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.1s;
+}
+.btn-submit:hover  { background: #c96a28; }
+.btn-submit:active { transform: scale(0.98); }
+
+.login-link {
+  text-align: center;
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 14px;
+}
+.login-link a { color: var(--accent); font-weight: 700; text-decoration: none; }
+.login-link a:hover { text-decoration: underline; }
+
+.toast {
+  position: fixed;
+  bottom: 24px; right: 24px;
+  padding: 12px 18px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 13px; font-weight: 700;
+  background: var(--ink);
+  color: #fff;
+  border-radius: 4px;
+  opacity: 0; transform: translateY(10px);
+  transition: opacity .2s, transform .2s;
+  pointer-events: none; z-index: 999;
+}
+.toast.show { opacity: 1; transform: translateY(0); }
